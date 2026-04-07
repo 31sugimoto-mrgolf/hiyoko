@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🐣 ひよコース フィードバックカード</title>
+<script>
+  // html2canvas をCDNから読み込む（Mac用）。失敗してもスクショモードで動く。
+  window._h2cReady = false;
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        onload="window._h2cReady=true"
+        onerror="window._h2cReady=false"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;background:#EEF4E8;color:#2D3A24;min-height:100vh}
+
+/* ─ APP BAR ─ */
+.appbar{background:#4A6A32;height:52px;display:flex;align-items:center;padding:0 16px;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.appbar-title{color:#fff;font-size:15px;font-weight:700}
+
+/* ─ LAYOUT ─ */
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;max-width:1080px;margin:0 auto}
+@media(max-width:740px){.layout{grid-template-columns:1fr}}
+
+/* ─ FORM BOX ─ */
+.formbox{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.flabel{font-size:12px;font-weight:700;color:#4A6A32;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.name-input{width:100%;padding:11px 14px;border:1.5px solid #C8DDB5;border-radius:10px;font-size:18px;font-family:inherit;outline:none;transition:border-color .2s;margin-bottom:16px}
+.name-input:focus{border-color:#4A6A32}
+.num-input{width:100%;padding:11px 14px;border:1.5px solid #C8DDB5;border-radius:10px;font-size:18px;font-family:inherit;outline:none;transition:border-color .2s}
+.num-input:focus{border-color:#4A6A32}
+.name-row{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:16px}
+.sep{border:none;border-top:1px solid #EAF0E3;margin:14px 0}
+
+/* ─ SECTION FORM ─ */
+.sf{border:1.5px solid #C8DEB5;border-radius:12px;padding:12px;margin-bottom:12px;background:#FAFDF7}
+.sf-title{color:#4A6A32;font-size:13px;font-weight:700;margin-bottom:10px}
+.qrow{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.qbtn{font-size:11px;padding:4px 9px;background:#E2EDDA;color:#3A5A28;border:1px solid #B5CEAD;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .15s}
+.qbtn:hover{background:#C5DDAF}
+
+/* ─ ITEM FORM ─ */
+.iblock{background:#fff;border:1px solid #DCE8D0;border-radius:9px;padding:10px;margin-bottom:7px}
+.irow{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.icheck{color:#4A6A32;font-size:15px;flex-shrink:0}
+.ititle{flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:inherit;outline:none}
+.ititle:focus{border-color:#4A6A32}
+.drow{display:flex;align-items:center;gap:5px;margin-bottom:4px;padding-left:2px}
+.darr{color:#7A9E6A;font-size:13px;flex-shrink:0}
+.dinput{flex:1;padding:5px 8px;border:1px solid #e0e0e0;border-radius:5px;font-size:12px;font-family:inherit;outline:none}
+.dinput:focus{border-color:#4A6A32}
+.xbtn{background:none;border:none;color:#C08080;cursor:pointer;font-size:14px;padding:2px 4px;flex-shrink:0}
+.xbtn:hover{color:#A04040}
+.delbtn{background:none;border:1px solid #E0B0B0;color:#B04040;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.delbtn:hover{background:#FDE8E8}
+.addbtn{font-size:11px;padding:3px 8px;background:none;color:#7A9E6A;border:1px dashed #9DC880;border-radius:5px;cursor:pointer;font-family:inherit;margin-left:22px;margin-top:2px}
+.addbtn:hover{background:#F0F8E8}
+.addrow{width:100%;padding:8px;background:none;border:1.5px dashed #90BE78;color:#4A6A32;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;margin-top:4px;transition:background .15s}
+.addrow:hover{background:#EEF6E6}
+
+/* ─ PREVIEW ─ */
+.prevcol{display:flex;flex-direction:column;align-items:center}
+.prevlabel{font-size:12px;font-weight:700;color:#4A6A32;margin-bottom:10px;align-self:flex-start}
+
+/* ─ CARD ─ */
+#card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.13);width:100%;max-width:390px;font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif}
+.c-hd{background:linear-gradient(135deg,#4A6A32 0%,#5E8048 100%);padding:22px 22px 16px}
+.c-hd h1{color:#fff;font-size:20px;font-weight:800;line-height:1.25}
+.c-body{padding:13px 13px 6px}
+.c-sec{border:1.5px solid #C8DEB5;border-radius:12px;padding:11px 13px;margin-bottom:10px;background:#fff}
+.c-sec-t{color:#5E8048;font-size:14px;font-weight:700;margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid #E0EDD5}
+.c-item{margin-bottom:8px}
+.c-item:last-child{margin-bottom:0}
+.c-it{font-size:13px;font-weight:700;color:#2A3820;line-height:1.5;margin-bottom:2px}
+.c-id{font-size:12px;color:#555;line-height:1.7;padding-left:8px}
+.c-ft{text-align:right;padding:6px 14px 12px;font-size:11px;color:#aaa}
+
+/* ─ ACTIONS ─ */
+.acts{width:100%;max-width:390px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ss-btn{width:100%;padding:13px;background:#4A6A32;color:#fff;font-size:14px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.ss-btn:hover{background:#3A5626}
+.dl-btn{width:100%;padding:10px;background:none;border:1.5px solid #90BE78;color:#4A6A32;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s}
+.dl-btn:hover{background:#EEF6E8}
+.dl-btn:disabled{opacity:.5;cursor:not-allowed}
+.rst-btn{width:100%;padding:9px;background:none;border:1px solid #ccc;color:#999;font-size:12px;border-radius:9px;cursor:pointer;font-family:inherit}
+.rst-btn:hover{background:#f5f5f5}
+
+/* iPhone使い方バナー */
+.ios-tip{background:#EBF4DF;border:1px solid #B5D898;border-radius:10px;padding:10px 13px;font-size:12px;color:#3A5A28;line-height:1.7;margin-bottom:14px}
+.ios-tip strong{display:block;margin-bottom:3px}
+
+/* ─ SCREENSHOT OVERLAY ─ */
+#ss-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#F0F5EB;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ss-guide{background:#3A5626;color:#fff;text-align:center;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.6;position:sticky;top:0;z-index:1}
+.ss-guide span{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px}
+#ss-card-wrap{padding:12px 12px 80px;display:flex;justify-content:center}
+#ss-card-wrap #ss-card-clone{width:100%;max-width:390px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif}
+.ss-back{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(30,30,20,.78);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(6px)}
+
+/* ─ TOAST ─ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(20,25,15,.88);color:#fff;padding:9px 20px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99999;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="appbar"><span>🐣</span><span class="appbar-title">ひよコース フィードバックカード</span></div>
+
+<div class="layout">
+
+<!-- ─ FORM ─ -->
+<div class="formbox">
+
+  <!-- iPhoneの場合のヒント -->
+  <div class="ios-tip" id="ios-tip" style="display:none">
+    <strong>📱 iPhone での保存方法</strong>
+    カード入力後「スクリーンショットで保存」ボタンを押すと、カードが全画面表示されます。
+    そのまま <strong>サイドボタン＋音量↑</strong> でスクリーンショットを撮り、LINEで送ってください。
+  </div>
+
+  <div class="name-row">
+    <div>
+      <div class="flabel">👤 生徒のお名前（苗字）</div>
+      <input id="inp-name" class="name-input" type="text" placeholder="例：久末" oninput="render()">
+    </div>
+    <div>
+      <div class="flabel">回数</div>
+      <input id="inp-num" class="num-input" type="number" placeholder="4" min="1" max="9" oninput="render()">
+    </div>
+  </div>
+
+  <!-- 今回やったこと -->
+  <div class="sf">
+    <div class="sf-title">📌 今回やったこと</div>
+    <div class="qrow">
+      <span class="qbtn" onclick="qa('s1','アイアン２本持って連続素振り')">アイアン2本素振り</span>
+      <span class="qbtn" onclick="qa('s1','シャフトのしなりを理解する練習')">シャフトのしなり</span>
+      <span class="qbtn" onclick="qa('s1','グリップの確認')">グリップ</span>
+      <span class="qbtn" onclick="qa('s1','アドレスの確認')">アドレス</span>
+      <span class="qbtn" onclick="qa('s1','８番アイアン基礎打ち')">8番アイアン</span>
+      <span class="qbtn" onclick="qa('s1','重心移動の練習')">重心移動</span>
+      <span class="qbtn" onclick="qa('s1','フェイスコントロールの確認')">フェイス</span>
+      <span class="qbtn" onclick="qa('s1','パターの基礎')">パター</span>
+    </div>
+    <div id="s1-items"></div>
+    <button class="addrow" onclick="addItem('s1')">＋ 項目を追加</button>
+  </div>
+
+  <!-- 個人のポイント -->
+  <div class="sf">
+    <div class="sf-title">⭐ 個人のポイント</div>
+    <div id="s2-items"></div>
+    <button class="addrow" onclick="addItem('s2')">＋ 項目を追加</button>
+  </div>
+
+  <!-- 全体コメント -->
+  <div class="sf">
+    <div class="sf-title">💬 全体コメント</div>
+    <div class="qrow">
+      <span class="qbtn" onclick="qa('s3','アドレスからしっかり振り切れています！')">振り切れてます</span>
+      <span class="qbtn" onclick="qa('s3','重心移動も良くなってきています。積み上がりを感じます。')">重心移動◎</span>
+      <span class="qbtn" onclick="qa('s3','この調子で続けていきましょう！')">この調子で</span>
+      <span class="qbtn" onclick="qa('s3','すごくいいです！')">すごくいい</span>
+    </div>
+    <div id="s3-items"></div>
+    <button class="addrow" onclick="addItem('s3')">＋ 項目を追加</button>
+  </div>
+
+</div>
+
+<!-- ─ PREVIEW ─ -->
+<div class="prevcol">
+  <div class="prevlabel">📱 プレビュー</div>
+  <div id="card">
+    <div class="c-hd"><h1 id="c-title">お名前さん ヒヨコース？回目</h1></div>
+    <div class="c-body">
+      <div class="c-sec"><div class="c-sec-t">今回やったこと</div><div id="c-s1"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+      <div class="c-sec"><div class="c-sec-t" id="c-s2t">？さんのポイント</div><div id="c-s2"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+      <div class="c-sec"><div class="c-sec-t">全体コメント</div><div id="c-s3"><span style="font-size:12px;color:#ccc">項目を入力してください</span></div></div>
+    </div>
+    <div class="c-ft">MRゴルフセンター</div>
+  </div>
+
+  <div class="acts">
+    <!-- ① スクリーンショットモード（iPhone・Mac共通） -->
+    <button class="ss-btn" onclick="ssMode()">📸 スクリーンショットで保存</button>
+    <!-- ② Mac用ダウンロード（html2canvas必要） -->
+    <button class="dl-btn" id="dl-btn" onclick="dlCard()">💾 画像ファイルを保存（Mac用）</button>
+    <button class="rst-btn" onclick="resetAll()">🔄 リセット</button>
+  </div>
+</div>
+
+</div><!-- /layout -->
+
+<!-- ─ SCREENSHOT OVERLAY ─ -->
+<div id="ss-overlay">
+  <div class="ss-guide">
+    📸 スクリーンショットを撮ってLINEで送ってください
+    <span>iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4</span>
+  </div>
+  <div id="ss-card-wrap"></div>
+  <button class="ss-back" onclick="closeSSMode()">← 編集に戻る</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ STATE ══ */
+const ST = {
+  s1:[{title:'',descs:['']}],
+  s2:[{title:'',descs:['']}],
+  s3:[{title:'',descs:['']}]
+};
+
+/* ══ INIT ══ */
+(function(){
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+  if(isIOS) document.getElementById('ios-tip').style.display='block';
+  renderForms();
+  render();
+})();
+
+/* ══ QUICK ADD ══ */
+function qa(sid,title){
+  const emp=ST[sid].find(i=>!i.title.trim()&&i.descs.every(d=>!d.trim()));
+  if(emp){emp.title=title}else{ST[sid].push({title,descs:['']})}
+  renderForms();render();
+}
+
+/* ══ ITEM MANAGEMENT ══ */
+function addItem(sid){ST[sid].push({title:'',descs:['']});renderForms();render()}
+function delItem(sid,i){if(ST[sid].length===1){ST[sid][0]={title:'',descs:['']}}else{ST[sid].splice(i,1)}renderForms();render()}
+function addDesc(sid,i){ST[sid][i].descs.push('');renderForms();render()}
+function delDesc(sid,i,d){if(ST[sid][i].descs.length>1){ST[sid][i].descs.splice(d,1)}else{ST[sid][i].descs[0]=''}renderForms();render()}
+
+/* ══ RENDER FORMS ══ */
+function renderForms(){
+  ['s1','s2','s3'].forEach(sid=>{
+    const c=document.getElementById(sid+'-items');
+    c.innerHTML='';
+    ST[sid].forEach((item,i)=>{
+      const div=document.createElement('div');
+      div.className='iblock';
+      // title row
+      const tr=document.createElement('div');tr.className='irow';
+      const ck=document.createElement('span');ck.className='icheck';ck.textContent='☑';
+      const ti=document.createElement('input');
+      ti.className='ititle';ti.type='text';ti.value=item.title;
+      ti.placeholder='項目名';
+      ti.oninput=()=>{ST[sid][i].title=ti.value;render()};
+      const db=document.createElement('button');db.className='delbtn';db.textContent='✕';
+      db.onclick=()=>delItem(sid,i);
+      tr.appendChild(ck);tr.appendChild(ti);tr.appendChild(db);
+      div.appendChild(tr);
+      // desc rows
+      item.descs.forEach((d,di)=>{
+        const dr=document.createElement('div');dr.className='drow';
+        const ar=document.createElement('span');ar.className='darr';ar.textContent='→';
+        const inp=document.createElement('input');
+        inp.className='dinput';inp.type='text';inp.value=d;inp.placeholder='説明・補足';
+        inp.oninput=()=>{ST[sid][i].descs[di]=inp.value;render()};
+        const xb=document.createElement('button');xb.className='xbtn';xb.textContent='✕';
+        xb.onclick=()=>delDesc(sid,i,di);
+        dr.appendChild(ar);dr.appendChild(inp);if(item.descs.length>1)dr.appendChild(xb);
+        div.appendChild(dr);
+      });
+      const ab=document.createElement('button');ab.className='addbtn';ab.textContent='＋ 説明を追加';
+      ab.onclick=()=>addDesc(sid,i);
+      div.appendChild(ab);
+      c.appendChild(div);
+    });
+  });
+}
+
+/* ══ RENDER CARD PREVIEW ══ */
+function render(){
+  const name=document.getElementById('inp-name').value.trim()||'お名前';
+  const num=document.getElementById('inp-num').value||'？';
+  document.getElementById('c-title').textContent=`${name}さん ヒヨコース${num}回目`;
+  document.getElementById('c-s2t').textContent=`${name}さんのポイント`;
+  ['s1','s2','s3'].forEach(sid=>{
+    const el=document.getElementById('c-'+sid);
+    const html=ST[sid].map(item=>{
+      if(!item.title&&item.descs.every(d=>!d))return'';
+      return`<div class="c-item">
+        ${item.title?`<div class="c-it">☑ ${e(item.title)}</div>`:''}
+        ${item.descs.filter(d=>d.trim()).map(d=>`<div class="c-id">→ ${e(d)}</div>`).join('')}
+      </div>`;
+    }).filter(Boolean).join('');
+    el.innerHTML=html||'<span style="font-size:12px;color:#ccc">項目を入力してください</span>';
+  });
+}
+
+/* ══ SCREENSHOT MODE ══ */
+function ssMode(){
+  render();
+  const overlay=document.getElementById('ss-overlay');
+  const wrap=document.getElementById('ss-card-wrap');
+  // clone card
+  const clone=document.getElementById('card').cloneNode(true);
+  clone.id='ss-card-clone';
+  clone.style.boxShadow='none';
+  clone.style.borderRadius='16px';
+  wrap.innerHTML='';
+  wrap.appendChild(clone);
+  overlay.style.display='block';
+  overlay.scrollTop=0;
+}
+function closeSSMode(){
+  document.getElementById('ss-overlay').style.display='none';
+}
+
+/* ══ MAC DOWNLOAD ══ */
+async function dlCard(){
+  if(!window._h2cReady){
+    toast('⚠️ Mac用ダウンロードはインターネット接続が必要です。スクリーンショットモードをお使いください。');
+    return;
+  }
+  const btn=document.getElementById('dl-btn');
+  btn.disabled=true;btn.textContent='⏳ 生成中…';
+  try{
+    const cv=await html2canvas(document.getElementById('card'),{scale:3,backgroundColor:'#fff',logging:false});
+    const name=document.getElementById('inp-name').value.trim()||'生徒';
+    const num=document.getElementById('inp-num').value||'?';
+    const a=document.createElement('a');
+    a.download=`${name}_ひよコース${num}回目.png`;
+    a.href=cv.toDataURL('image/png');a.click();
+    toast('✅ 保存しました！');
+  }catch(err){toast('⚠️ 生成に失敗しました');console.error(err)}
+  finally{btn.disabled=false;btn.innerHTML='💾 画像ファイルを保存（Mac用）'}
+}
+
+/* ══ RESET ══ */
+function resetAll(){
+  if(!confirm('リセットしますか？'))return;
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-num').value='';
+  ST.s1=[{title:'',descs:['']}];
+  ST.s2=[{title:'',descs:['']}];
+  ST.s3=[{title:'',descs:['']}];
+  renderForms();render();toast('🔄 リセットしました');
+}
+
+/* ══ UTILS ══ */
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body>
+</html>

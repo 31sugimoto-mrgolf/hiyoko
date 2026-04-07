@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🐣 ゴルフ体験会 フィードバックカード</title>
+<script>window._h2cReady=false;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        onload="window._h2cReady=true" onerror="window._h2cReady=false"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;background:#EDF3E6;color:#2A3820;min-height:100vh}
+
+/* ─ APP BAR ─ */
+.appbar{background:#3D5C28;height:54px;display:flex;align-items:center;padding:0 20px;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.appbar-title{color:#fff;font-size:15px;font-weight:700}
+.appbar-sub{color:rgba(255,255,255,.5);font-size:11px;margin-left:auto}
+
+/* ─ TABS ─ */
+.tabbar{background:#3D5C28;display:flex;padding:0 16px;border-top:1px solid rgba(255,255,255,.08)}
+.tab{padding:9px 18px 8px;color:rgba(255,255,255,.55);font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.tab.active{color:#fff;border-bottom-color:#8EC86A}
+
+/* ─ PANELS ─ */
+.panel{display:none}.panel.active{display:block}
+
+/* ─ CREATE LAYOUT ─ */
+.clayout{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;max-width:1080px;margin:0 auto}
+@media(max-width:740px){.clayout{grid-template-columns:1fr}}
+
+/* ─ FORM BOX ─ */
+.fb{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.flabel{font-size:12px;font-weight:700;color:#3D5C28;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.name-input{width:100%;padding:11px 14px;border:1.5px solid #C8DDB5;border-radius:10px;font-size:18px;font-family:inherit;outline:none;transition:border-color .2s;margin-bottom:16px}
+.name-input:focus{border-color:#3D5C28}
+.sep{border:none;border-top:1px solid #EAF0E3;margin:14px 0}
+
+/* ─ CATEGORY ─ */
+.cat-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cat-cnt{font-size:11px;color:#88A870;background:#EBF4E0;padding:2px 8px;border-radius:10px;font-weight:600}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:16px}
+.chip{border:1.5px solid #C8DDB5;border-radius:10px;padding:8px 4px 7px;text-align:center;cursor:pointer;background:#FAFCF7;transition:all .15s;user-select:none}
+.chip:hover:not(.locked){border-color:#3D5C28;background:#EBF4E0}
+.chip.on{border-color:#3D5C28;background:#D8ECC5}
+.chip.locked{opacity:.35;cursor:default}
+.chip-icon{font-size:17px;display:block;margin-bottom:2px}
+.chip-name{font-size:10px;font-weight:700;color:#3D5C28}
+
+/* ─ COMMENT BLOCKS ─ */
+.cblk{margin-bottom:14px}
+.cblk-label{font-size:11px;font-weight:700;color:#3D5C28;background:#EBF4E0;padding:3px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;margin-bottom:7px}
+.plist{display:flex;flex-direction:column;gap:5px;margin-bottom:7px}
+.pbtn{text-align:left;padding:7px 11px;background:#F6FBF0;border:1.5px solid #C8DDB5;border-radius:8px;font-size:12px;font-family:inherit;cursor:pointer;line-height:1.55;color:#2A3820;transition:all .15s}
+.pbtn:hover{background:#E4F2D4;border-color:#5C8040}
+.pbtn.chosen{background:#D0EBB8;border-color:#3D5C28;font-weight:600;color:#1A3010}
+.free{width:100%;padding:8px 10px;border:1.5px solid #C8DDB5;border-radius:8px;font-size:12px;font-family:inherit;outline:none;resize:vertical;min-height:52px;line-height:1.6;color:#333}
+.free:focus{border-color:#3D5C28}
+.empty-msg{font-size:12px;color:#B0C8A0;text-align:center;padding:12px 0}
+
+/* ─ SETTINGS ─ */
+.swrap{max-width:660px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sc{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.sc-title{font-size:13px;font-weight:700;color:#3D5C28;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sta{width:100%;padding:10px 12px;border:1.5px solid #C8DDB5;border-radius:9px;font-size:13px;font-family:inherit;line-height:1.75;resize:vertical;min-height:80px;outline:none;color:#333;background:#FAFCF7;transition:border-color .2s}
+.sta:focus{border-color:#3D5C28;background:#fff}
+.save-btn{width:100%;padding:12px;background:#3D5C28;color:#fff;font-size:14px;font-weight:700;border:none;border-radius:11px;cursor:pointer;font-family:inherit;transition:background .2s}
+.save-btn:hover{background:#2E4A1E}
+
+/* ─ PREVIEW ─ */
+.prevcol{display:flex;flex-direction:column;align-items:center}
+.prevlabel{font-size:12px;font-weight:700;color:#3D5C28;margin-bottom:10px;align-self:flex-start}
+
+/* ─ CARD ─ */
+#card{width:100%;max-width:390px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,.14);font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif}
+.c-hd{background:linear-gradient(150deg,#3D5C28 0%,#5C7A42 100%);padding:22px 22px 16px;position:relative;overflow:hidden}
+.c-hd::after{content:'⛳';position:absolute;right:14px;bottom:-4px;font-size:48px;opacity:.12;line-height:1}
+.c-tag{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:1.5px;font-weight:600;margin-bottom:6px}
+.c-name{font-size:24px;font-weight:800;color:#fff;line-height:1.15}
+.c-sub{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:500}
+.c-body{padding:13px 13px 6px}
+.c-blk{border-radius:12px;padding:11px 13px;margin-bottom:10px}
+.c-blk.common{background:#F5FAF0;border:1.5px solid #C0D8A8}
+.c-blk.personal{background:#FFFBF4;border:1.5px solid #DFC090}
+.c-blk.nextstep{background:linear-gradient(135deg,#EBF4DF,#F5FAF0);border:1.5px solid #A8CC88}
+.c-bt{font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:9px;padding-bottom:7px;border-bottom-width:1px;border-bottom-style:solid}
+.c-blk.common .c-bt{color:#3D5C28;border-bottom-color:#C0D8A8}
+.c-blk.personal .c-bt{color:#8A5C10;border-bottom-color:#DFC090}
+.c-blk.nextstep .c-bt{color:#3D5C28;border-bottom-color:#A8CC88}
+.c-row{margin-bottom:8px}
+.c-row:last-child{margin-bottom:0}
+.c-rh{font-size:11.5px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.c-blk.common .c-rh{color:#2A4018}
+.c-blk.personal .c-rh{color:#7A4A08}
+.c-rb{font-size:11px;color:#555;line-height:1.75;padding-left:4px}
+.c-pill{display:inline-block;background:#3D5C28;color:#fff;font-size:10.5px;font-weight:700;padding:3px 11px;border-radius:12px;margin-top:7px}
+.c-ft{padding:7px 14px 11px;display:flex;align-items:center;justify-content:space-between}
+.c-ft-brand{font-size:11px;color:#888;font-weight:600}
+.c-ft-loc{font-size:10px;color:#bbb}
+
+/* ─ ACTIONS ─ */
+.acts{width:100%;max-width:390px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ss-btn{width:100%;padding:13px;background:#3D5C28;color:#fff;font-size:14px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.ss-btn:hover{background:#2E4A1E}
+.dl-btn{width:100%;padding:10px;background:none;border:1.5px solid #90BE78;color:#3D5C28;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s}
+.dl-btn:hover{background:#EEF6E8}
+.dl-btn:disabled{opacity:.5;cursor:not-allowed}
+.rst-btn{width:100%;padding:9px;background:none;border:1px solid #ccc;color:#999;font-size:12px;border-radius:9px;cursor:pointer;font-family:inherit}
+.rst-btn:hover{background:#f5f5f5}
+
+/* iPhone tip */
+.ios-tip{background:#EBF4DF;border:1px solid #B5D898;border-radius:10px;padding:10px 13px;font-size:12px;color:#3A5A28;line-height:1.7;margin-bottom:14px}
+.ios-tip strong{display:block;margin-bottom:3px}
+
+/* ─ SCREENSHOT OVERLAY ─ */
+#ss-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#EDF3E6;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ss-guide{background:#2E4A1E;color:#fff;text-align:center;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.6;position:sticky;top:0;z-index:1}
+.ss-guide span{display:block;font-size:11px;font-weight:400;opacity:.8;margin-top:2px}
+#ss-wrap{padding:12px 12px 80px;display:flex;justify-content:center}
+.ss-back{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(20,25,15,.78);color:#fff;border:none;border-radius:24px;padding:11px 28px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-backdrop-filter:blur(6px)}
+
+/* ─ TOAST ─ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(15,20,10,.88);color:#fff;padding:9px 20px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99999;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <span>🐣</span>
+  <span class="appbar-title">ゴルフ体験会 フィードバックカード</span>
+  <span class="appbar-sub">MRゴルフセンター</span>
+</div>
+<div class="tabbar">
+  <button class="tab active" onclick="switchTab('create',this)">🃏 カード作成</button>
+  <button class="tab" onclick="switchTab('settings',this)">⚙️ 共通設定</button>
+</div>
+
+<!-- ══ CREATE PANEL ══ -->
+<div id="panel-create" class="panel active">
+<div class="clayout">
+
+  <div class="fb">
+    <!-- iPhone tip -->
+    <div class="ios-tip" id="ios-tip" style="display:none">
+      <strong>📱 iPhone での保存方法</strong>
+      カード入力後「スクリーンショットで保存」ボタンを押すと、カードが全画面表示されます。
+      <strong>サイドボタン＋音量↑</strong> でスクリーンショットを撮り、LINEで送ってください。
+    </div>
+
+    <div class="flabel">👤 生徒のお名前（苗字）</div>
+    <input id="inp-name" class="name-input" type="text" placeholder="例：田中" oninput="render()">
+
+    <hr class="sep">
+
+    <div class="cat-hd">
+      <div class="flabel" style="margin-bottom:0">⭐ フィードバックカテゴリ（最大3つ）</div>
+      <div class="cat-cnt" id="cat-cnt">0 / 3</div>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+    <div id="cmt-area"><div class="empty-msg">↑ カテゴリを選んでコメントを追加してください</div></div>
+  </div>
+
+  <div class="prevcol">
+    <div class="prevlabel">📱 プレビュー</div>
+    <div id="card"></div>
+    <div class="acts">
+      <button class="ss-btn" onclick="ssMode()">📸 スクリーンショットで保存</button>
+      <button class="dl-btn" id="dl-btn" onclick="dlCard()">💾 画像ファイルを保存（Mac用）</button>
+      <button class="rst-btn" onclick="resetCard()">🔄 リセット</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SETTINGS PANEL ══ -->
+<div id="panel-settings" class="panel">
+<div class="swrap">
+  <div style="background:#fff;border-radius:12px;padding:12px 14px;font-size:12px;color:#7A9060;line-height:1.7;box-shadow:0 1px 6px rgba(0,0,0,.05)">
+    💡 ここの文章はカードの「共通セクション」に反映されます。イベントごとに自由に書き換えてください。
+  </div>
+  <div class="sc"><div class="sc-title">🏌️ ゴルフとは</div><textarea class="sta" id="set-golf" rows="5" oninput="render()"></textarea></div>
+  <div class="sc"><div class="sc-title">🤝 グリップ</div><textarea class="sta" id="set-grip" rows="4" oninput="render()"></textarea></div>
+  <div class="sc"><div class="sc-title">🏃 構え</div><textarea class="sta" id="set-address" rows="4" oninput="render()"></textarea></div>
+  <div class="sc">
+    <div class="sc-title">🌱 次のステップ</div>
+    <textarea class="sta" id="set-next" rows="4" oninput="render()"></textarea>
+    <div style="font-size:11px;color:#90A880;margin-top:5px">※「初回体験 1,200円」バッジは自動表示されます</div>
+  </div>
+  <button class="save-btn" onclick="saveSettings()">✅ 設定を保存</button>
+</div>
+</div>
+
+<!-- ── SCREENSHOT OVERLAY ── -->
+<div id="ss-overlay">
+  <div class="ss-guide">
+    📸 スクリーンショットを撮ってLINEで送ってください
+    <span>iPhone: サイドボタン＋音量↑ ／ Mac: ⌘Shift4</span>
+  </div>
+  <div id="ss-wrap"></div>
+  <button class="ss-back" onclick="closeSSMode()">← 編集に戻る</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ DEFAULTS ══ */
+const DEFS={
+  golf:`バッグの中の最大14本のクラブを使い、ボールをコース上で運んで最終的にカップへ入れるゲームです。\n自然の地形・天候・木々そのものがコースの一部。その「あるがまま」を楽しめるのがゴルフの醍醐味です。`,
+  grip:`左手の指側でしっかり握り、親指と人差し指が作る「V字」が右肩方向を向くように持ちましょう。\n指先で持つ意識が大切です。テイクバック中、この方向に手首が自然に動きます（コック）。`,
+  address:`股関節から前傾し、お尻の位置を変えずに体を前に傾けた姿勢が基本です。\nつま先側に体重がかかり、腰は反らせないように。`,
+  next:`今日の体験は、ひよコース第1回目を超短縮で行いました！\nより丁寧に、楽しくゴルフを身につけたい方はぜひ続きを一緒に。`
+};
+
+/* ══ CATEGORIES ══ */
+const CATS=[
+  {id:'grip',   icon:'🤝',label:'グリップ'},
+  {id:'address',icon:'🏃',label:'構え'},
+  {id:'axis',   icon:'🔄',label:'軸'},
+  {id:'swing',  icon:'⛳',label:'スイング'},
+  {id:'overall',icon:'🌟',label:'全体'},
+];
+
+/* ══ PRESETS ══ */
+const PRESETS={
+  grip:[
+    '指先側で握る意識OKです！V字の方向がちゃんと右肩を向いています。',
+    '指1本分末端が余るくらいの位置で持ちましょう。長めに持つイメージです。',
+    '握る力が強すぎています。グローブ越しにクラブを感じるくらいで十分です。',
+    'グリップの形がとても自然でした！この感覚を大切にしてください。',
+  ],
+  address:[
+    '背中が反りやすい傾向があります。腹筋を締める意識をしましょう。',
+    'ボールに近く構えやすい傾向があります。もう少し離れた位置から構えてみましょう。',
+    'ボールから遠く構えやすい傾向があります。もう一歩近づくと安定します。',
+    '右肩が前に出やすいです。両肩を平行に保つ意識を！',
+    '打っているうちに前屈みになりやすいです。少し胸を張り、背筋を伸ばした気分で！',
+    '構えはOKです！綺麗に前傾できていました。',
+  ],
+  axis:[
+    '軸が左右にぶれやすいです！テイクバック中に左足が大きく動かないように！',
+    '軸がアッパー方向に傾きやすいです。右足に重心を残したままスイングしないように！',
+    'テイクバックでのけぞる形になりやすいです。将来的には右脇を締めて上げる練習を！',
+    '軸がとてもよく保てていました！この安定感が「当たる」の基本です。',
+  ],
+  swing:[
+    'リズムよく振れていました！この感覚はとても大事です。',
+    '足の使い方など、振って飛ばせる自力があります！あとは軸を保ちながら振ることです。',
+    'フィニッシュまでしっかり振り切れていて、スイングに勢いを感じます！',
+    '小さいスイングでしっかり当たっていました。次は振り幅を大きくしてみましょう！',
+    '力が入りすぎていました。まずリラックスして、クラブを振り子のように使いましょう。',
+  ],
+  overall:[
+    '初めてとは思えないスイングでした！これからが本当に楽しみです🏌️',
+    'ゴルフのセンスを感じます！ぜひこの調子で続けていきましょう！',
+    '当たった瞬間の感覚、覚えていますか？あれがゴルフの醍醐味です！',
+    '今日の一打一打が、あなたのゴルフ人生の始まりです。ぜひ続けましょう！',
+    'とても楽しんでいただけたようで嬉しいです！またぜひ一緒に練習しましょう！',
+    '今日から立派なゴルファーです🐣 またお会いできるのを楽しみにしています！',
+  ]
+};
+
+/* ══ STATE ══ */
+const S={selected:[],comments:{}};
+
+/* ══ INIT ══ */
+(function(){
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+  if(isIOS) v('ios-tip').style.display='block';
+  v('set-golf').value=DEFS.golf;
+  v('set-grip').value=DEFS.grip;
+  v('set-address').value=DEFS.address;
+  v('set-next').value=DEFS.next;
+  renderCats();renderCmts();render();
+})();
+
+/* ══ TABS ══ */
+function switchTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  v('panel-'+id).classList.add('active');btn.classList.add('active');
+}
+
+/* ══ SETTINGS ══ */
+function saveSettings(){render();toast('✅ 設定を保存しました')}
+
+/* ══ CATEGORY GRID ══ */
+function renderCats(){
+  const g=v('cat-grid');g.innerHTML='';
+  CATS.forEach(c=>{
+    const on=S.selected.includes(c.id);
+    const locked=!on&&S.selected.length>=3;
+    const el=document.createElement('div');
+    el.className='chip'+(on?' on':'')+(locked?' locked':'');
+    el.innerHTML=`<span class="chip-icon">${c.icon}</span><span class="chip-name">${c.label}</span>`;
+    el.onclick=()=>toggleCat(c.id);
+    g.appendChild(el);
+  });
+  v('cat-cnt').textContent=S.selected.length+' / 3';
+}
+function toggleCat(id){
+  const i=S.selected.indexOf(id);
+  if(i>=0){S.selected.splice(i,1);delete S.comments[id]}
+  else{if(S.selected.length>=3)return;S.selected.push(id);S.comments[id]=''}
+  renderCats();renderCmts();render();
+}
+
+/* ══ COMMENT SECTIONS ══ */
+function renderCmts(){
+  const area=v('cmt-area');area.innerHTML='';
+  if(!S.selected.length){area.innerHTML='<div class="empty-msg">↑ カテゴリを選んでコメントを追加してください</div>';return}
+  S.selected.forEach((id,idx)=>{
+    const cat=CATS.find(c=>c.id===id);
+    if(idx>0){const hr=document.createElement('hr');hr.className='sep';area.appendChild(hr)}
+    const blk=document.createElement('div');blk.className='cblk';
+    // label
+    const lbl=document.createElement('div');lbl.className='cblk-label';
+    lbl.textContent=cat.icon+' '+cat.label;blk.appendChild(lbl);
+    // preset buttons
+    const pl=document.createElement('div');pl.className='plist';
+    PRESETS[id].forEach(text=>{
+      const btn=document.createElement('button');
+      btn.className='pbtn'+(S.comments[id]===text?' chosen':'');
+      btn.textContent=text;
+      btn.onclick=()=>{
+        S.comments[id]=(S.comments[id]===text)?'':text;
+        const ta=document.getElementById('ta-'+id);
+        if(ta)ta.value=S.comments[id];
+        renderCmts();render();
+      };
+      pl.appendChild(btn);
+    });
+    blk.appendChild(pl);
+    // free textarea
+    const ta=document.createElement('textarea');
+    ta.className='free';ta.id='ta-'+id;
+    ta.placeholder='または自由に入力…';ta.value=S.comments[id]||'';
+    ta.oninput=()=>{S.comments[id]=ta.value;renderCmts();render()};
+    blk.appendChild(ta);
+    area.appendChild(blk);
+  });
+}
+
+/* ══ RENDER CARD ══ */
+function render(){
+  const name=(v('inp-name').value||'').trim()||'お名前';
+  const golf=v('set-golf').value.trim();
+  const grip=v('set-grip').value.trim();
+  const addr=v('set-address').value.trim();
+  const next=v('set-next').value.trim();
+
+  const personalHTML=S.selected.map(id=>{
+    const cat=CATS.find(c=>c.id===id);
+    const cmt=(S.comments[id]||'').trim();
+    if(!cmt)return'';
+    return`<div class="c-row"><div class="c-rh">${cat.icon} ${cat.label}</div><div class="c-rb">${nl2br(e(cmt))}</div></div>`;
+  }).filter(Boolean).join('');
+
+  v('card').innerHTML=`
+    <div class="c-hd">
+      <div class="c-tag">MR GOLF CENTER · ゴルフ体験会</div>
+      <div class="c-name">${e(name)}さん</div>
+      <div class="c-sub">フィードバックカード</div>
+    </div>
+    <div class="c-body">
+      <div class="c-blk common">
+        <div class="c-bt">TODAY'S LESSON</div>
+        <div class="c-row"><div class="c-rh">🏌️ ゴルフとは</div><div class="c-rb">${nl2br(e(golf))}</div></div>
+        <div class="c-row"><div class="c-rh">🤝 グリップ</div><div class="c-rb">${nl2br(e(grip))}</div></div>
+        <div class="c-row"><div class="c-rh">🏃 構え</div><div class="c-rb">${nl2br(e(addr))}</div></div>
+      </div>
+      <div class="c-blk personal">
+        <div class="c-bt">⭐ ${e(name)}さんへのポイント</div>
+        ${personalHTML||'<div style="font-size:11px;color:#C8A870;text-align:center;padding:6px 0">カテゴリを選択してコメントを追加</div>'}
+      </div>
+      <div class="c-blk nextstep">
+        <div class="c-bt">🌱 NEXT STEP</div>
+        <div class="c-rb" style="font-size:11.5px;color:#3A5020;line-height:1.75">${nl2br(e(next))}</div>
+        <span class="c-pill">初回体験 1,200円</span>
+      </div>
+    </div>
+    <div class="c-ft">
+      <span class="c-ft-brand">🐣 MRゴルフセンター</span>
+      <span class="c-ft-loc">北24条駅すぐ</span>
+    </div>`;
+}
+
+/* ══ SCREENSHOT MODE ══ */
+function ssMode(){
+  render();
+  const overlay=v('ss-overlay');
+  const wrap=v('ss-wrap');
+  const clone=v('card').cloneNode(true);
+  clone.style.cssText='width:100%;max-width:390px;box-shadow:0 4px 20px rgba(0,0,0,.15);border-radius:16px';
+  wrap.innerHTML='';wrap.appendChild(clone);
+  overlay.style.display='block';overlay.scrollTop=0;
+}
+function closeSSMode(){v('ss-overlay').style.display='none'}
+
+/* ══ MAC DOWNLOAD ══ */
+async function dlCard(){
+  if(!window._h2cReady){toast('⚠️ Mac用ダウンロードはインターネット接続が必要です。スクリーンショットモードをお使いください。');return}
+  const btn=v('dl-btn');btn.disabled=true;btn.textContent='⏳ 生成中…';
+  try{
+    const cv=await html2canvas(v('card'),{scale:3,backgroundColor:'#fff',logging:false});
+    const name=(v('inp-name').value||'').trim()||'生徒';
+    const a=document.createElement('a');a.download=`${name}_ゴルフ体験会.png`;
+    a.href=cv.toDataURL('image/png');a.click();toast('✅ 保存しました！');
+  }catch(err){toast('⚠️ 生成に失敗しました');console.error(err)}
+  finally{btn.disabled=false;btn.innerHTML='💾 画像ファイルを保存（Mac用）'}
+}
+
+/* ══ RESET ══ */
+function resetCard(){
+  if(!confirm('リセットしますか？'))return;
+  v('inp-name').value='';S.selected=[];S.comments={};
+  renderCats();renderCmts();render();toast('🔄 リセットしました');
+}
+
+/* ══ UTILS ══ */
+function v(id){return document.getElementById(id)}
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function nl2br(s){return s.replace(/\n/g,'<br>')}
+function toast(msg){const t=v('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ひよコース フィードバックカード</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;
+    background:#f5f7f2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+  }
+  .logo{
+    font-size:48px;
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:22px;
+    color:#3a5a40;
+    font-weight:700;
+    margin-bottom:4px;
+    text-align:center;
+  }
+  .sub{
+    font-size:13px;
+    color:#6b8f72;
+    margin-bottom:40px;
+    text-align:center;
+  }
+  .cards{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    width:100%;
+    max-width:380px;
+  }
+  .card{
+    background:#fff;
+    border-radius:16px;
+    padding:24px 20px;
+    box-shadow:0 2px 12px rgba(58,90,64,0.10);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    transition:transform 0.15s, box-shadow 0.15s;
+    border:1.5px solid #e0ebe2;
+  }
+  .card:active{
+    transform:scale(0.97);
+    box-shadow:0 1px 6px rgba(58,90,64,0.10);
+  }
+  .card-icon{
+    font-size:36px;
+    flex-shrink:0;
+  }
+  .card-body{}
+  .card-title{
+    font-size:16px;
+    font-weight:700;
+    color:#3a5a40;
+    margin-bottom:4px;
+  }
+  .card-desc{
+    font-size:12px;
+    color:#7a9b80;
+    line-height:1.5;
+  }
+  .badge{
+    display:inline-block;
+    font-size:10px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:20px;
+    margin-top:6px;
+  }
+  .badge-green{background:#e8f5e9;color:#2e7d32;}
+  .badge-amber{background:#fff8e1;color:#e65100;}
+  .footer{
+    margin-top:40px;
+    font-size:11px;
+    color:#aac4ae;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="logo">🐣</div>
+<h1>ひよコース</h1>
+<p class="sub">フィードバックカード作成ツール</p>
+
+<div class="cards">
+
+  <a class="card" href="フィードバックカード.html">
+    <div class="card-icon">📋</div>
+    <div class="card-body">
+      <div class="card-title">通常レッスン用</div>
+      <div class="card-desc">1〜4名までの通常レッスンで使う<br>個別フィードバックカードを作成</div>
+      <span class="badge badge-green">ひよコース 全8回</span>
+    </div>
+  </a>
+
+  <a class="card" href="道銀体験会_フィードバックカード.html">
+    <div class="card-icon">🏦</div>
+    <div class="card-body">
+      <div class="card-title">道銀体験会用</div>
+      <div class="card-desc">15名規模の体験イベント向け<br>カテゴリ選択で素早くカード作成</div>
+      <span class="badge badge-amber">北海道銀行 福利厚生イベント</span>
+    </div>
+  </a>
+
+</div>
+
+<div class="footer">MRゴルフセンター ひよコース</div>
+
+</body>
+</html>
